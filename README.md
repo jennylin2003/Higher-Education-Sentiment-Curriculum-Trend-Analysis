@@ -1,41 +1,40 @@
-# Higher-Education-Sentiment-Curriculum-Trend-Analysis
+# Higher Education Sentiment & STEM Progression Analysis
 
 **Lead Data Researcher:** Jenny Lin (Baruch College & Grove School of Engineering, CUNY)  
 **Faculty Advisor:** Dr. Claude Brathwaite  
-**Presented At:** CUNY Undergraduate Research Celebration • HIPE End-of-Year Symposium • Baruch Research & Creative Inquiry Expo  
+**Presented At:** CUNY Undergraduate Research Celebration • HIPE End-of-Year Symposium • Baruch Research & Creative Inquiry Expo
 
 ---
 
 ## Overview
-An end-to-end data engineering and Natural Language Processing (NLP) pipeline analyzing **1,619,525 unstructured student reviews across 87 public and private U.S. institutions** (including CUNY, SUNY, NYU, University of Michigan, and WPI). 
+This repository contains the data collection and analysis scripts for a multi-institutional study of **1,626,397** RateMyProfessors (RMP) reviews across **87 U.S. institutions** (23 CUNY campuses, 60 SUNY campuses, and 4 private/peer universities: NYU, University of Michigan, WPI, and Arcadia).
 
-The project examines longitudinal shifts in student sentiment, classroom modality (pre-, during-, and post-COVID), STEM vs. non-STEM course dynamics, and emerging curriculum signals (AI, data analytics, healthcare) from 2005 through 2026.
+The project evaluates whether student-generated reviews can serve as a directional friction sensor for STEM course progression across pre-COVID, during-COVID, and post-COVID windows—without overclaiming learning outcomes, attrition, or clinical burnout.
 
----
+## Repository Structure
 
-## Key Methodology & Pipeline Architecture
+### Data Collection (GraphQL Scrapers)
+* `suny_schools_script.py` — Automated RMP GraphQL scraper for 60 SUNY institutions
+* `nyu_script.py` — Automated scraper for New York University (CAS & Tandon)
+* `umich_script.py` — Automated scraper for University of Michigan
+* `wpi_script.py` — Automated scraper for Worcester Polytechnic Institute
+* `arcadia_script.py` — Automated scraper for Arcadia University
 
-### 1. Data Ingestion & Quality Auditing (`src/`, `01_data_ingestion_and_audit.ipynb`)
-* **Automated Extraction:** Built a paginated Python ingestion pipeline with checkpointing, jittered rate-limiting, and early date-cutoff optimization to collect longitudinal review records across 87 institutions.
-* **Data Hygiene & Deduplication:** Audited historical scrapes to resolve cross-campus ID leakage, department misattributions, missing institutional metadata, and duplicate records—standardizing schemas across **23 CUNY institutions (777,994 reviews)**, SUNY campuses, and national peer benchmarks.
+### Analysis & Visualization
+* `full_analysis.py` — Core data hygiene, deduplication, course-code alias normalization, enrollment-normalized review rates, and institutional cohort aggregations
+* `analysis_continued.py` — Follow-up case studies, leave-one-professor-out (LOPO) sensitivity checks, lexical screens, and presentation/paper figure generation
 
-### 2. NLP Preprocessing & Modeling (`02_nlp_sentiment_and_topic_modeling.ipynb`)
-* **Text Preprocessing:** Tokenization, stopword/noise filtering, and normalization tailored to informal student course evaluations.
-* **Sentiment & Grievance Typology:** Quantified longitudinal sentiment trajectories and categorized negative review drivers across modality shifts (in-person vs. online/hybrid) and grading/workload expectations.
-* **Topic Modeling:** Applied unsupervised topic modeling to surface evolving student discourse around AI tools, technical curricula, and instructional support.
-
-### 3. Institutional & STEM Cohort Benchmarking (`03_temporal_and_stem_cohort_analysis.ipynb`)
-* **Normalized Review Density:** Calculated review rates per 1,000 enrolled students to compare engagement across varying campus sizes and project-based vs. lecture-based engineering programs.
-* **STEM Prefix Filtering:** Isolated **143,028+ STEM reviews** across engineering cohorts to evaluate disciplinary differences in student feedback.
-
----
+## Key Methodology & Guardrails
+* **Data Hygiene:** Deduplicated records using composite keys, resolved cross-campus professor ID leakage, and filtered department misattributions (e.g., Stony Brook Dental/Medicine records).
+* **Enrollment Normalization:** Normalized raw review counts against official fall undergraduate enrollment denominators (reviews per 1,000 undergraduates) to enable cross-campus comparisons.
+* **Course Extraction & Aliases:** Standardized course prefixes and numbering conventions across institutional catalogs (e.g., mapping CCNY `CE 231` and `CE 23100` to Statics) and enforced an `n >= 20` sparse-cell threshold for main quantitative claims.
+* **Robustness Checks:** Applied leave-one-professor-out (LOPO) sensitivity tests to verify that course-level signals (such as Baruch's entry programming pathway and CCNY Civil Engineering) are not driven solely by a single high-volume instructor profile.
 
 ## Tech Stack
-* **Languages:** Python (Pandas, NumPy, Requests), SQL
-* **NLP & Analytics:** Scikit-learn, NLTK / spaCy, Topic Modeling, Sentiment Analysis
-* **Visualization & Reporting:** Matplotlib, Seaborn, Tableau, Sigma
+* **Languages & Data:** Python (`pandas`, `numpy`, `requests`)
+* **Visualization:** `matplotlib`, `seaborn`
 
----
+## Datasets & Privacy Note
+Due to GitHub file size limits and to respect platform terms of service and individual privacy, raw scraped review files and identifiable instructor records are excluded from this repository.
 
-## Note on Data Privacy & Usage
-To respect platform terms of service and individual privacy, raw review text and identifiable instructor records are excluded from this repository. All scripts demonstrate pipeline architecture, data-cleaning logic, and aggregated institution-level research workflows.
+Aggregated datasets and supporting tables are available via the project data repository: **[Insert Dropbox / Google Drive Link Here]**
